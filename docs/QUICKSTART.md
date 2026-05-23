@@ -54,15 +54,16 @@ output must cover every mandatory `routing_unit_id + expert` pair and every
 `routing_requirements` path/expert pair with a scenario or an explicit
 `coverage_decision`.
 
-To enrich recon with bundled Semgrep rules, run:
+To enrich recon with Semgrep Pro when available, with OSS fallback, run:
 
 ```bash
 openhack run-recon demo <run-id> --all-agents --semgrep
 ```
 
 Semgrep output is stored as `semgrep-results.json` and normalized into the same
-recon items, routing units, and routing requirements. Treat these matches as
-routing evidence, not verified vulnerabilities.
+recon items, routing units, and routing requirements. Extra `--semgrep-config`
+values are added alongside OpenHack's bundled recon rules. Treat these matches
+as routing evidence, not verified vulnerabilities.
 
 To record a verified scenario result as a finding candidate:
 

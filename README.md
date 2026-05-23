@@ -76,7 +76,7 @@ openhack run-recon demo demo-001 \
   --expert injection \
   --expert broken-access-control
 
-# Optional: enrich recon with bundled Semgrep rules
+# Optional: enrich recon with Semgrep Pro when available, with OSS fallback
 openhack run-recon demo demo-001 --all-agents --semgrep
 
 # Generate the scenario backlog from routing units in one approved routing phase
@@ -274,7 +274,7 @@ Run commands from the repository root (or set `OPENHACK_ROOT`).
 | Command | Purpose |
 |---|---|
 | `openhack init-run <target> <git-url> [--run-id <id>] [--branch <branch>]` | Clone the target into a fresh run workspace. |
-| `openhack run-recon <target> <run-id> --all-agents [--semgrep]` | Source reconnaissance with every configured security expert; `--semgrep` adds bundled rule hints. |
+| `openhack run-recon <target> <run-id> --all-agents [--semgrep]` | Source reconnaissance with every configured security expert; `--semgrep` adds Semgrep hints using Pro by default and OSS fallback. |
 | `openhack run-recon <target> <run-id> --expert <id> [--expert <id> ...] [--semgrep]` | Source reconnaissance scoped to selected expert IDs. |
 | `openhack create-scenarios <target> <run-id>` | Build the scenario-router agent prompt from routing units and compact recon output. |
 | `openhack record-scenario-backlog <target> <run-id> <router-result.json>` | Materialize the router's selected backlog into `scenarios/backlog/`. |
@@ -294,7 +294,9 @@ Run commands from the repository root (or set `OPENHACK_ROOT`).
 `coverage-gaps.json`, and `routing-units.jsonl`. Routing units cluster noisy
 line hits into review surfaces before the LLM router sees them. With
 `--semgrep`, raw `semgrep-results.json` is also written and normalized into the
-same recon items, routing units, and routing requirements.
+same recon items, routing units, and routing requirements. Semgrep recon tries
+the Pro engine first and falls back to OSS if Pro is unavailable. Extra
+`--semgrep-config` values are added alongside OpenHack's bundled recon rules.
 **Semgrep hits are hints, not verified vulnerabilities.** Recon also records
 expert scope in `run-config.yaml`; rerun with `--all-agents` or repeated
 `--expert` options to change scope before scenario routing.

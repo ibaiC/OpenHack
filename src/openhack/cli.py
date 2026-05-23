@@ -239,7 +239,11 @@ def build_parser() -> argparse.ArgumentParser:
     _add_target_run(recon)
     recon.add_argument("--all-agents", action="store_true", help="Use every configured security expert.")
     recon.add_argument("--expert", action="append", default=[], help="Security expert id to include; repeat for multiple experts.")
-    recon.add_argument("--semgrep", action="store_true", help="Also run bundled Semgrep recon rules.")
+    recon.add_argument(
+        "--semgrep",
+        action="store_true",
+        help="Also run Semgrep recon rules with Pro engine by default and OSS fallback.",
+    )
     recon.add_argument("--semgrep-config", action="append", default=[], help="Extra Semgrep config path.")
     recon.set_defaults(func=_cmd_run_recon)
 

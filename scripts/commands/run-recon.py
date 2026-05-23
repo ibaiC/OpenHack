@@ -17,7 +17,11 @@ def main():
     parser.add_argument("run_id")
     parser.add_argument("--all-agents", action="store_true", help="Use every configured security expert.")
     parser.add_argument("--expert", action="append", default=[], help="Security expert id to include; repeat for multiple experts.")
-    parser.add_argument("--semgrep", action="store_true", help="Also run bundled Semgrep recon rules.")
+    parser.add_argument(
+        "--semgrep",
+        action="store_true",
+        help="Also run Semgrep recon rules with Pro engine by default and OSS fallback.",
+    )
     parser.add_argument("--semgrep-config", action="append", default=[], help="Extra Semgrep config path.")
     args = parser.parse_args()
     try:

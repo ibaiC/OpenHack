@@ -80,6 +80,9 @@ def run_recon(
         f"for {scope_summary(selected_experts)}"
     )
     if semgrep:
-        summary += f" with {len(semgrep['results'])} Semgrep hints"
+        engine = semgrep.get("engine_requested") or "unknown engine"
+        summary += f" with {len(semgrep['results'])} Semgrep hints using {engine}"
+        if semgrep.get("fallback_used"):
+            summary += " after the Pro scan failed"
     emit(path, "source-recon", "complete", summary, evidence=evidence)
     return rows

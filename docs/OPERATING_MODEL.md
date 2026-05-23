@@ -22,9 +22,10 @@ The durable model is:
 1. Recon item: a discovered route, file, sink, auth boundary, manifest, or other
    security-relevant place. Recon also emits lightweight line-based inventories
    for routes, inputs, sinks, exposures, and coverage gaps. These inventories
-   are intentionally cheap hints, not proof. Optional Semgrep recon adds
-   structured source-pattern hits and stores the raw Semgrep JSON, but those hits
-   are still routing evidence rather than verified vulnerabilities.
+   are intentionally cheap hints, not proof. Optional Semgrep recon tries the
+   Pro engine first, falls back to OSS if needed, adds structured source-pattern
+   hits, and stores the raw Semgrep JSON, but those hits are still routing
+   evidence rather than verified vulnerabilities.
 2. Routing unit: a deterministic cluster of recon evidence around an endpoint,
    handler, parameter, upload or download path, SQL/HTML/redirect sink, parser,
    auth flow, static exposure, or dependency surface. These units live in
