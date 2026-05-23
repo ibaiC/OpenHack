@@ -32,7 +32,7 @@ def init_run(
     source = path / "sourcecode"
     if any(source.iterdir()):
         raise FileExistsError(f"sourcecode is not empty: {source}")
-    cmd = ["git", "clone", "--depth", "1"]
+    cmd = ["git", "-c", "core.longpaths=true", "clone", "--depth", "1"]
     if branch:
         cmd += ["--branch", branch]
     subprocess.run(cmd + [git_url, str(source)], check=True)

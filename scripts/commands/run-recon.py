@@ -5,10 +5,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from openhack.recon import run_recon
 from openhack.expert_scope import read_run_expert_scope, scope_summary
 from openhack.paths import run_path
+from openhack.recon import run_recon
 from openhack.summary import format_checkpoint
+
+
+RECON_ARTIFACTS = "recon-items.jsonl routes.jsonl inputs.jsonl sinks.jsonl exposures.jsonl request-boundaries.jsonl coverage-gaps.json routing-units.jsonl".split()
 
 
 def main():
@@ -16,7 +19,7 @@ def main():
     parser.add_argument("target")
     parser.add_argument("run_id")
     parser.add_argument("--all-agents", action="store_true", help="Use every configured security expert.")
-    parser.add_argument("--expert", action="append", default=[], help="Security expert id to include; repeat for multiple experts.")
+    parser.add_argument("--expert", action="append", default=[], help="Expert id to include; repeat for multiple experts.")
     parser.add_argument(
         "--semgrep",
         action="store_true",
@@ -31,8 +34,7 @@ def main():
         raise SystemExit(2)
     path = run_path(args.target, args.run_id)
     recon = path / "recon-output"
-    names = ["recon-items.jsonl", "routes.jsonl", "inputs.jsonl", "sinks.jsonl", "exposures.jsonl", "request-boundaries.jsonl", "coverage-gaps.json", "routing-units.jsonl"]
-    artifacts = [recon / name for name in names]
+    artifacts = [recon / name for name in RECON_ARTIFACTS]
     if args.semgrep:
         artifacts.append(recon / "semgrep-results.json")
     source = " plus Semgrep hints" if args.semgrep else ""
@@ -42,11 +44,7 @@ def main():
         "Run Recon",
         f"Recorded {len(rows)} recon items, lightweight inventories, and routing units{source}.{expert_note}",
         artifacts=artifacts,
-        review=(
-            "Skim the recon counts and decide whether to generate the "
-            "scenario backlog. Approval covers prompt creation, router answer, "
-            "and backlog recording."
-        ),
+        review="Skim the recon counts and decide whether to generate the scenario backlog. Approval covers prompt creation, router answer, and backlog recording.",
         next_command=f"python3 scripts/commands/create-scenarios.py {args.target} {args.run_id}",
     ))
 
